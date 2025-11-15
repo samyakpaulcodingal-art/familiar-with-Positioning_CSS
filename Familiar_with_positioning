@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Positioning Project</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+    
+    <h1>CSS Positioning Demo</h1>
+    
+    <div class="container">
+        
+        <div class="box static-box">Static (Default)</div>
+        <div class="box relative-box">Relative</div>
+        
+        <div class="box absolute-box">Absolute</div>
+        
+    </div>
+
+</body>
+</html>
+/* --- Base Styles for all Boxes --- */
+.box {
+    width: 120px;
+    height: 70px;
+    padding: 10px;
+    margin: 10px; /* Space around the box */
+    font-size: 14px;
+    color: white;
+    text-align: center;
+    line-height: 50px;
+    border: 2px solid black;
+}
+
+/* --- Container Style (Important for Absolute Positioning) --- */
+.container {
+    width: 400px;
+    height: 300px;
+    background-color: #f0f0f0; /* Light gray background */
+    margin: 30px auto; /* Centers the container */
+    padding: 10px;
+    border: 3px dashed gray;
+    
+    /* Absolute positioning needs a non-static parent to work correctly */
+    position: relative; 
+}
+
+
+/* --- 1. Static Positioning (Default) --- */
+.static-box {
+    /* This is the default. It ignores 'top', 'left', etc. */
+    position: static; 
+    background-color: darkgreen;
+}
+
+/* --- 2. Relative Positioning --- */
+.relative-box {
+    /* It keeps its place in the normal flow, but you can nudge it */
+    position: relative; 
+    background-color: darkblue;
+    
+    /* Nudging: Moves the box 30px down and 20px to the right from its original spot */
+    top: 30px; 
+    left: 20px;
+}
+
+/* --- 3. Absolute Positioning --- */
+.absolute-box {
+    /* It leaves the normal flow and moves based on the nearest non-static parent (.container) */
+    position: absolute; 
+    background-color: darkred;
+    
+    /* Moves the box 10px from the top edge of the container and 10px from the right edge */
+    top: 10px; 
+    right: 10px;
+}
